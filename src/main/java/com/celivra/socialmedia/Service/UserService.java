@@ -25,8 +25,9 @@ public class UserService {
 
 
         boolean ok = userMapper.register(user)>0;
+        User temp2 = userMapper.findByUsername(user.getUsername());
         if(ok){
-            userProfileMapper.createProfile(user.getId());
+            userProfileMapper.createProfile(temp2.getId());
             return 1;
         }
         return 0;

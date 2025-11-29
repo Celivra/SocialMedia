@@ -20,9 +20,7 @@ public class UserProfileController {
     @GetMapping("/me")
     public Result<?> getMyProfile(HttpSession session) {
         User user = (User) session.getAttribute("user");
-        System.out.println(user);
         UserProfile profile = profileService.getProfile(user.getId());
-        System.out.println(profile);
         return Result.success(profile);
     }
 

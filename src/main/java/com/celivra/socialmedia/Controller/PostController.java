@@ -1,13 +1,14 @@
 package com.celivra.socialmedia.Controller;
 
 import com.celivra.socialmedia.Common.Result;
+import com.celivra.socialmedia.Dto.CreatePostDto;
 import com.celivra.socialmedia.Dto.PostIdDto;
-import com.celivra.socialmedia.Entity.Post;
 import com.celivra.socialmedia.Entity.User;
 import com.celivra.socialmedia.Service.PostService;
 import jakarta.servlet.http.HttpSession;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
+import java.util.Map;
 
 @RestController
 @RequestMapping("/api/post")
@@ -18,30 +19,27 @@ public class PostController {
 
     // 发帖
     @PostMapping("/create")
-    public Result<?> createPost(@RequestBody Post post, HttpSession session) {
+    public Result<?> createPost(@RequestBody CreatePostDto dto, HttpSession session) {
         User user = (User) session.getAttribute("user");
-        post.setUserId(user.getId());
 
-        boolean ok = postService.createPost(post);
-        return ok ? Result.success("发帖成功") : Result.fail("服务器错误");
+        int postId = postService.createPost(user.getId(), dto);
+        if (postId == 0) return Result.fail("发帖失败");
+
+        return Result.success("发帖成功，postId=" + postId);
     }
 
     // 删除帖子
-    @PostMapping("/delete")
-    public Result<?> deletePost(@RequestBody PostIdDto postId, HttpSession session) {
+    @DeleteMapping("/{postId}")
+    public Result<?> delete(@PathVariable int postId, HttpSession session) {
         User user = (User) session.getAttribute("user");
 
-        boolean ok = postService.deletePost(user.getId(), postId.getPostId());
-        if (!ok) return Result.fail("删除失败，只能删除自己的帖子");
-        return Result.success("删除成功");
+        boolean ok = postService.deletePost(postId, user.getId());
+        return ok ? Result.success("删除成功") : Result.fail("无权删除");
     }
 
     // 帖子详情
-    @GetMapping("/detail")
-    public Result<?> postDetail(@RequestParam PostIdDto postId) {
-        Post post = postService.getPostDetail(postId.getPostId());
-        if (post == null) return Result.fail("帖子不存在");
-
-        return Result.success(post);
+    @GetMapping("/{postId}")
+    public Result<?> detail(@PathVariable int postId) {
+        return Result.success(postService.getPostDetail(postId));
     }
 }
