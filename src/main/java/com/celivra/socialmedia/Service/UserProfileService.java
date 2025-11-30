@@ -18,4 +18,7 @@ public class UserProfileService {
     public boolean updateProfile(UserProfile profile) {
         return mapper.updateProfile(profile);
     }
+    public boolean updateAvatar(Integer userId, String url){
+        return mapper.updateAvatar(userId, url);
+    }
 }
