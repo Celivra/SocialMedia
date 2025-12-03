@@ -42,4 +42,16 @@ public class PostController {
     public Result<?> detail(@PathVariable int postId) {
         return Result.success(postService.getPostDetail(postId));
     }
+
+    // ⭐ 1. 帖子列表接口
+    @GetMapping("/list")
+    public Result<?> list() {
+        return Result.success(postService.listPosts());
+    }
+
+    // ⭐ 2. 根据 postId 获取相关媒体
+    @GetMapping("/{postId}/media")
+    public Result<?> listMedia(@PathVariable int postId) {
+        return Result.success(postService.getPostMedia(postId));
+    }
 }

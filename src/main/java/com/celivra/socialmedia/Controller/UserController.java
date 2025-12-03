@@ -35,7 +35,7 @@ public class UserController {
         if (user == null)return Result.fail("用户不存在或者密码错误");
 
         session.setAttribute("user", user);
-        return Result.success("登入成功");
+        return Result.success(user);
     }
     @GetMapping("/logout")
     public Result<?> logout(HttpSession session) {

@@ -10,7 +10,7 @@ import java.util.List;
 @Mapper
 public interface CommentMapper {
 
-    @Insert("INSERT INTO comments(post_id, user_id, content) VALUES(#{postId}, #{userId}, #{content})")
+    @Insert("INSERT INTO comments(post_id, user_id, sender, content) VALUES(#{postId}, #{userId},#{sender}, #{content})")
     boolean add(Comment comment);
 
     @Select("SELECT * FROM comments WHERE post_id = #{postId} ORDER BY create_time ASC")

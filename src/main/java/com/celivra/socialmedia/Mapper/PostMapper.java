@@ -3,11 +3,13 @@ package com.celivra.socialmedia.Mapper;
 import com.celivra.socialmedia.Entity.Post;
 import org.apache.ibatis.annotations.*;
 
+import java.util.List;
+
 @Mapper
 public interface PostMapper {
 
-    @Insert("INSERT INTO post(user_id, title, content) " +
-            "VALUES(#{userId}, #{title}, #{content})")
+    @Insert("INSERT INTO post(user_id, title, content) VALUES(#{userId}, #{title}, #{content})")
+    @Options(useGeneratedKeys = true, keyProperty = "id", keyColumn = "id")
     boolean createPost(Post post);
 
     @Delete("DELETE FROM post WHERE id = #{postId} AND user_id = #{userId}")
@@ -15,4 +17,7 @@ public interface PostMapper {
 
     @Select("SELECT * FROM post WHERE id = #{postId}")
     Post findById(int postId);
+    // ⭐ 新增：帖子列表
+    @Select("SELECT * FROM post ORDER BY create_time DESC")
+    List<Post> findAll();
 }

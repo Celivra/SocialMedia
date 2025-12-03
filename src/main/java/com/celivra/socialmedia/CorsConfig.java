@@ -1,5 +1,4 @@
-package com.celivra.socialmedia.Configuration;
-
+package com.celivra.socialmedia;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -15,10 +14,10 @@ public class CorsConfig {
             @Override
             public void addCorsMappings(CorsRegistry registry) {
                 registry.addMapping("/**")
-                        .allowedOriginPatterns("*")   // 允许任何来源
+                        .allowedOriginPatterns("*") // <- 指定前端地址
                         .allowedMethods("GET", "POST", "PUT", "DELETE", "OPTIONS")
                         .allowedHeaders("*")
-                        .allowCredentials(true)      // 允许携带 cookie
+                        .allowCredentials(true)
                         .maxAge(3600);
             }
         };

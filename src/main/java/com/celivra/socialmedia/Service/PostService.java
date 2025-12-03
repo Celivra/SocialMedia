@@ -4,11 +4,14 @@ package com.celivra.socialmedia.Service;
 import com.celivra.socialmedia.Dto.CreatePostDto;
 import com.celivra.socialmedia.Entity.Post;
 import com.celivra.socialmedia.Entity.PostMedia;
+import com.celivra.socialmedia.Entity.UserProfile;
 import com.celivra.socialmedia.Mapper.PostMapper;
 import com.celivra.socialmedia.Mapper.PostMediaMapper;
+import com.celivra.socialmedia.Mapper.UserProfileMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -20,6 +23,8 @@ public class PostService {
     PostMapper postMapper;
     @Autowired
     PostMediaMapper mediaMapper;
+    @Autowired
+    UserProfileMapper userProfileMapper;
 
     // 发帖
     public int createPost(int userId, CreatePostDto dto) {
@@ -61,10 +66,34 @@ public class PostService {
     public Map<String, Object> getPostDetail(int postId) {
         Post post = postMapper.findById(postId);
         List<PostMedia> medias = mediaMapper.findByPostId(postId);
-
         Map<String, Object> map = new HashMap<>();
+        UserProfile author = userProfileMapper.findById(post.getUserId());
         map.put("post", post);
         map.put("media", medias);
+        map.put("author", author);
         return map;
+    }
+    // ⭐ 1. 帖子列表
+    public List<Map<String, Object>> listPosts() {
+        List<Post> posts = postMapper.findAll();
+        List<Map<String, Object>> result = new ArrayList<>();
+
+        for (Post p : posts) {
+            List<PostMedia> medias = mediaMapper.findByPostId(p.getId());
+
+            Map<String, Object> map = new HashMap<>();
+            UserProfile author = userProfileMapper.findById(p.getUserId());
+            map.put("author", author);
+            map.put("post", p);
+            map.put("media", medias);
+            result.add(map);
+        }
+
+        return result;
+    }
+
+    // ⭐ 2. 某帖子所有媒体
+    public List<PostMedia> getPostMedia(int postId) {
+        return mediaMapper.findByPostId(postId);
     }
 }
