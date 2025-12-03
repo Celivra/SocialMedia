@@ -1,6 +1,7 @@
 package com.celivra.socialmedia.Controller;
 
 import com.celivra.socialmedia.Common.Result;
+import com.celivra.socialmedia.Entity.FileProperties;
 import com.celivra.socialmedia.Entity.User;
 import com.celivra.socialmedia.Service.UserProfileService;
 import jakarta.servlet.http.HttpSession;
@@ -14,6 +15,8 @@ import java.io.File;
 @RequestMapping("/api/upload")
 public class UploadController {
     @Autowired
+    FileProperties fileProperties;
+    @Autowired
     UserProfileService userProfileService;
 
     @PostMapping("/media")
@@ -23,12 +26,18 @@ public class UploadController {
         String ext = original.substring(original.lastIndexOf("."));
         String filename = System.currentTimeMillis() + ext;
 
-        File dest = new File("upload/" + filename);
+        // 使用项目根目录（绝对路径）
+        String root = System.getProperty("user.dir");
+        File dest = new File(root + "/upload/media/" + filename);
+        dest.getParentFile().mkdirs(); // 创建目录
+
         file.transferTo(dest);
 
-        return Result.success("/upload/" + filename);
+        // 返回前端可访问的 URL
+        return Result.success("/upload/media/" + filename);
     }
     // 上传用户头像
+
     @PostMapping("/avatar")
     public Result<?> uploadAvatar(@RequestParam("file") MultipartFile file,
                                   HttpSession session) throws Exception {
@@ -38,17 +47,16 @@ public class UploadController {
             return Result.fail("未登录");
         }
 
-        // 生成文件名
         String original = file.getOriginalFilename();
         String ext = original.substring(original.lastIndexOf("."));
         String filename = "avatar_" + user.getId() + "_" + System.currentTimeMillis() + ext;
 
-        // 保存文件
-        File dest = new File("upload/avatar/" + filename);
-        dest.getParentFile().mkdirs(); // 头像路径不存在则创建
+        // 使用配置文件里的目录
+        File dest = new File(fileProperties.getUploadDir() + "/avatar/" + filename);
+        dest.getParentFile().mkdirs();
+
         file.transferTo(dest);
 
-        // 更新数据库 user_profile.avatar_url
         String url = "/upload/avatar/" + filename;
         userProfileService.updateAvatar(user.getId(), url);
 
