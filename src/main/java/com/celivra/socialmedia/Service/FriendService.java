@@ -1,6 +1,7 @@
 package com.celivra.socialmedia.Service;
 
 import com.celivra.socialmedia.Entity.User;
+import com.celivra.socialmedia.Entity.UserProfile;
 import com.celivra.socialmedia.Mapper.FriendMapper;
 import com.celivra.socialmedia.Mapper.UserMapper;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -45,7 +46,7 @@ public class FriendService {
     }
 
     // 好友列表
-    public List<User> findFriends(Integer userId){
+    public List<UserProfile> findFriends(Integer userId){
         return friendMapper.findFriends(userId);
     }
 }

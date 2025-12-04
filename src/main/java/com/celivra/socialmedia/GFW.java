@@ -18,7 +18,8 @@ public class GFW implements Filter {
     private static final List<String> WHITE_LIST = Arrays.asList(
             "/api/user/login",
             "/api/user/register",
-            "/error"
+            "/error",
+            "/api/post/list"
     );
 
     @Override

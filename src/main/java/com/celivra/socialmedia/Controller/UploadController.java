@@ -26,9 +26,7 @@ public class UploadController {
         String ext = original.substring(original.lastIndexOf("."));
         String filename = System.currentTimeMillis() + ext;
 
-        // 使用项目根目录（绝对路径）
-        String root = System.getProperty("user.dir");
-        File dest = new File(root + "/upload/media/" + filename);
+        File dest = new File(fileProperties.getUploadDir()+ "/media/" + filename);
         dest.getParentFile().mkdirs(); // 创建目录
 
         file.transferTo(dest);

@@ -15,7 +15,7 @@ public interface UserProfileMapper {
     @Select("SELECT * FROM user_profile WHERE id = #{id}")
     UserProfile findById(Integer id);
 
-    @Update("UPDATE user_profile SET nickname=#{nickname}, avatar_url=#{avaterUrl}, " +
+    @Update("UPDATE user_profile SET nickname=#{nickname}, avatar_url=#{avatarUrl}, " +
             "bio=#{bio}, sex=#{sex}, birthday=#{birthday} WHERE id=#{id}")
     boolean updateProfile(UserProfile profile);
     @Update("UPDATE user_profile SET avatar_url = #{url} WHERE id = #{userId}")

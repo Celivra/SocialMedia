@@ -2,6 +2,7 @@ package com.celivra.socialmedia.Mapper;
 
 import com.celivra.socialmedia.Entity.Friend;
 import com.celivra.socialmedia.Entity.User;
+import com.celivra.socialmedia.Entity.UserProfile;
 import org.apache.ibatis.annotations.*;
 
 import java.util.List;
@@ -17,9 +18,9 @@ public interface FriendMapper {
 
     @Select("""
         SELECT u.* FROM friend f
-        JOIN user u ON f.friend_id = u.id WHERE f.user_id = #{userId}
+        JOIN user_profile u ON f.friend_id = u.id WHERE f.user_id = #{userId}
     """)
-    List<User> findFriends(Integer userId);
+    List<UserProfile> findFriends(Integer userId);
 
     @Select("""
         SELECT * FROM friend 

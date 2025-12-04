@@ -21,11 +21,9 @@ public class PostController {
     @PostMapping("/create")
     public Result<?> createPost(@RequestBody CreatePostDto dto, HttpSession session) {
         User user = (User) session.getAttribute("user");
-
         int postId = postService.createPost(user.getId(), dto);
-        if (postId == 0) return Result.fail("发帖失败");
 
-        return Result.success("发帖成功，postId=" + postId);
+        return postId == 0 ? Result.fail("发帖失败") : Result.success(postId);
     }
 
     // 删除帖子

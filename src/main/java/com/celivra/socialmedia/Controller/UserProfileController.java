@@ -36,6 +36,9 @@ public class UserProfileController {
     @PostMapping("/update")
     public Result<?> updateProfile(@RequestBody UserProfile profile, HttpSession session) {
         User user = (User) session.getAttribute("user");
+        UserProfile profile1 = profileService.getProfile(user.getId());
+
+        if(profile.getAvatarUrl() == null)profile.setAvatarUrl(profile1.getAvatarUrl());
         profile.setId(user.getId()); // 强制只更新自己的
 
         boolean ok = profileService.updateProfile(profile);
