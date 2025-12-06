@@ -18,9 +18,9 @@ public interface NotificationMapper {
     void insert(Integer userId, Integer fromUserId, String type, Integer relatedId, String content);
 
     @Select("""
-        SELECT n.*, u.username AS fromUsername, u.avatar AS fromAvatar
+        SELECT n.*, u.nickname AS fromUsername, u.avatar_url AS fromAvatar
         FROM notification n
-        JOIN user u ON u.id = n.from_user_id
+        JOIN user_profile u ON u.id = n.from_user_id
         WHERE n.user_id = #{userId}
         ORDER BY n.create_time DESC
     """)
