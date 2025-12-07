@@ -11,24 +11,21 @@ public class Message {
     private Integer receiverId;
     private String content;
     private Date createTime;
-    private Integer isRead;
 
     public Message() {}
 
-    public Message(Integer sender_id, Integer receiver_id, String content, Date createTime, Integer isRead) {
+    public Message(Integer sender_id, Integer receiver_id, String content, Date createTime) {
         this.senderId = sender_id;
         this.receiverId = receiver_id;
         this.content = content;
         this.createTime = createTime;
-        this.isRead = isRead;
     }
 
-    public Message(Integer id, Integer sender_id, Integer receiver_id, String content, Date createTime, Integer isRead) {
+    public Message(Integer id, Integer sender_id, Integer receiver_id, String content, Date createTime) {
         this.id = id;
         this.senderId = sender_id;
         this.receiverId = receiver_id;
         this.content = content;
         this.createTime = createTime;
-        this.isRead = isRead;
     }
 }

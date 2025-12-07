@@ -42,23 +42,4 @@ public class MessageController {
 
         return Result.success(messageService.getConversations(loginUser.getId()));
     }
-
-    // 4. 标记与某用户的消息为已读
-    @PostMapping("/read")
-    public Result<?> read(@RequestParam Integer userId, HttpSession session) {
-        User loginUser = (User) session.getAttribute("user");
-        if (loginUser == null) return Result.fail("未登录");
-
-        messageService.markRead(loginUser.getId(), userId);
-        return Result.success("已读");
-    }
-
-    // 5. 获取未读消息总数
-    @GetMapping("/unreadCount")
-    public Result<?> unreadCount(HttpSession session) {
-        User loginUser = (User) session.getAttribute("user");
-        if (loginUser == null) return Result.fail("未登录");
-
-        return Result.success(messageService.getUnreadCount(loginUser.getId()));
-    }
 }

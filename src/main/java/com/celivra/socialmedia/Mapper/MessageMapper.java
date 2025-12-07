@@ -15,9 +15,6 @@ public interface MessageMapper {
     @Select("SELECT * FROM message WHERE (sender_id = #{uid1} AND receiver_id = #{uid2}) OR (sender_id = #{uid2} AND receiver_id = #{uid1}) ORDER BY create_time ASC")
     List<Message> getMessages(Integer uid1, Integer uid2);
 
-    @Update("UPDATE message SET is_read = 1 WHERE receiver_id = #{loginId} AND sender_id = #{fromId}") void markRead(Integer loginId, Integer fromId); @Select("SELECT COUNT(*) FROM message WHERE receiver_id = #{userId} AND is_read = 0")
-    Integer getUnreadCount(Integer userId);
-
     // 获取对话列表（你聊过天的每一个人）
     @Select("""
         SELECT 
