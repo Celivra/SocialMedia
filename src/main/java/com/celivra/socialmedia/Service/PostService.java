@@ -96,4 +96,20 @@ public class PostService {
     public List<PostMedia> getPostMedia(int postId) {
         return mediaMapper.findByPostId(postId);
     }
+
+    public List<Map<String,Object>> searchPosts(String kw){
+        List<Post> posts = postMapper.search(kw);
+        List<Map<String,Object>> list = new ArrayList<>();
+
+        for(Post p : posts){
+            System.out.println(p.toString());
+            Map<String,Object> map = new HashMap<>();
+            map.put("post", p);
+            map.put("author", userProfileMapper.findById(p.getUserId()));
+            map.put("media", mediaMapper.findByPostId(p.getId()));
+            list.add(map);
+        }
+        return list;
+    }
+
 }

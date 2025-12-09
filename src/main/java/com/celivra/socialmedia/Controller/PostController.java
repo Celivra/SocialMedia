@@ -52,4 +52,9 @@ public class PostController {
     public Result<?> listMedia(@PathVariable int postId) {
         return Result.success(postService.getPostMedia(postId));
     }
+    @GetMapping("/search")
+    public Result<?> search(@RequestParam String kw){
+        System.out.println(kw);
+        return Result.success(postService.searchPosts(kw));
+    }
 }
