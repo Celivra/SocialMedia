@@ -41,6 +41,11 @@ public class PostController {
         return Result.success(postService.getPostDetail(postId));
     }
 
+    //根据userid获取list
+    @GetMapping("/list/{id}")
+    public Result<?> Userlist(@PathVariable int id) {
+        return Result.success(postService.UserListPosts(id));
+    }
     // ⭐ 1. 帖子列表接口
     @GetMapping("/list")
     public Result<?> list() {

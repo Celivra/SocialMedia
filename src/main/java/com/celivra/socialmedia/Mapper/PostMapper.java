@@ -20,6 +20,9 @@ public interface PostMapper {
     // ⭐ 新增：帖子列表
     @Select("SELECT * FROM post ORDER BY create_time DESC")
     List<Post> findAll();
+
+    @Select("SELECT * FROM post where user_id=#{id} ORDER BY create_time DESC")
+    List<Post> findAllByUserID(int id);
     @Select("SELECT * FROM post WHERE title LIKE CONCAT('%',#{kw},'%') " +
             "OR content LIKE CONCAT('%',#{kw},'%') ORDER BY create_time DESC")
     List<Post> search(@Param("kw") String kw);

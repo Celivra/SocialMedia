@@ -73,6 +73,10 @@ public class PostService {
         map.put("author", author);
         return map;
     }
+    public List<Post> UserListPosts(int userId){
+        List<Post> posts = postMapper.findAllByUserID(userId);
+        return posts;
+    }
     // ⭐ 1. 帖子列表
     public List<Map<String, Object>> listPosts() {
         List<Post> posts = postMapper.findAll();
