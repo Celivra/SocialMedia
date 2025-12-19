@@ -5,9 +5,7 @@ import com.celivra.socialmedia.Dto.CreatePostDto;
 import com.celivra.socialmedia.Entity.Post;
 import com.celivra.socialmedia.Entity.PostMedia;
 import com.celivra.socialmedia.Entity.UserProfile;
-import com.celivra.socialmedia.Mapper.PostMapper;
-import com.celivra.socialmedia.Mapper.PostMediaMapper;
-import com.celivra.socialmedia.Mapper.UserProfileMapper;
+import com.celivra.socialmedia.Mapper.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -25,6 +23,10 @@ public class PostService {
     PostMediaMapper mediaMapper;
     @Autowired
     UserProfileMapper userProfileMapper;
+    @Autowired
+    private CommentMapper commentMapper;
+    @Autowired
+    private LikeMapper likeMapper;
 
     // 发帖
     public int createPost(int userId, CreatePostDto dto) {
@@ -59,6 +61,8 @@ public class PostService {
         if (post == null || post.getUserId() != userId) return false;
 
         mediaMapper.deleteByPostId(postId);
+        commentMapper.delete(postId,userId);
+        likeMapper.unlike(postId,userId);
         return postMapper.deletePost(postId, userId);
     }
 
