@@ -2,13 +2,13 @@ package com.celivra.socialmedia.Controller;
 
 import com.celivra.socialmedia.Common.Result;
 import com.celivra.socialmedia.Dto.CreatePostDto;
-import com.celivra.socialmedia.Dto.PostIdDto;
 import com.celivra.socialmedia.Entity.User;
 import com.celivra.socialmedia.Service.PostService;
+
 import jakarta.servlet.http.HttpSession;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
-import java.util.Map;
 
 @RestController
 @RequestMapping("/api/post")

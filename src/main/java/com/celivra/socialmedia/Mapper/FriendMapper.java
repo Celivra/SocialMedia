@@ -1,8 +1,8 @@
 package com.celivra.socialmedia.Mapper;
 
 import com.celivra.socialmedia.Entity.Friend;
-import com.celivra.socialmedia.Entity.User;
 import com.celivra.socialmedia.Entity.UserProfile;
+
 import org.apache.ibatis.annotations.*;
 
 import java.util.List;

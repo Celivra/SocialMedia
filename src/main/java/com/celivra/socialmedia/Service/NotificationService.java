@@ -1,8 +1,7 @@
 package com.celivra.socialmedia.Service;
-
 import com.celivra.socialmedia.Entity.Notification;
-import com.celivra.socialmedia.Entity.NotifyType;
 import com.celivra.socialmedia.Mapper.NotificationMapper;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -13,10 +12,6 @@ public class NotificationService {
 
     @Autowired
     NotificationMapper notificationMapper;
-
-    public void sendNotify(Integer userId, Integer fromUserId, NotifyType type, Integer relatedId, String content) {
-        notificationMapper.insert(userId, fromUserId, type.name(), relatedId, content);
-    }
 
     public List<Notification> list(Integer userId) {
         return notificationMapper.list(userId);

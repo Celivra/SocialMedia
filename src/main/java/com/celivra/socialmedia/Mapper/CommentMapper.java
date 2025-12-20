@@ -1,6 +1,7 @@
 package com.celivra.socialmedia.Mapper;
 
 import com.celivra.socialmedia.Entity.Comment;
+
 import org.apache.ibatis.annotations.Delete;
 import org.apache.ibatis.annotations.Insert;
 import org.apache.ibatis.annotations.Mapper;

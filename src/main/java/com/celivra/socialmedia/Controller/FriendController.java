@@ -4,7 +4,9 @@ import com.celivra.socialmedia.Common.Result;
 import com.celivra.socialmedia.Dto.FriendIdDto;
 import com.celivra.socialmedia.Entity.User;
 import com.celivra.socialmedia.Service.FriendService;
+
 import jakarta.servlet.http.HttpSession;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 

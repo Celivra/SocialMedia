@@ -3,11 +3,11 @@ package com.celivra.socialmedia.Service;
 import com.celivra.socialmedia.Entity.Comment;
 import com.celivra.socialmedia.Mapper.CommentMapper;
 import com.celivra.socialmedia.Mapper.NotificationMapper;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
-import java.util.Map;
 
 @Service
 public class CommentService {

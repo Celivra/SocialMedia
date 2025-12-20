@@ -4,7 +4,9 @@ import com.celivra.socialmedia.Common.Result;
 import com.celivra.socialmedia.Entity.FileProperties;
 import com.celivra.socialmedia.Entity.User;
 import com.celivra.socialmedia.Service.UserProfileService;
+
 import jakarta.servlet.http.HttpSession;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;

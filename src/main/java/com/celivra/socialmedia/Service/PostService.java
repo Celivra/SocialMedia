@@ -6,6 +6,7 @@ import com.celivra.socialmedia.Entity.Post;
 import com.celivra.socialmedia.Entity.PostMedia;
 import com.celivra.socialmedia.Entity.UserProfile;
 import com.celivra.socialmedia.Mapper.*;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 

@@ -1,6 +1,7 @@
 package com.celivra.socialmedia.Mapper;
 
 import com.celivra.socialmedia.Entity.PostMedia;
+
 import org.apache.ibatis.annotations.*;
 
 import java.util.List;

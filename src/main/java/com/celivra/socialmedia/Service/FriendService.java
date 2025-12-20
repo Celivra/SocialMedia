@@ -1,9 +1,9 @@
 package com.celivra.socialmedia.Service;
 
-import com.celivra.socialmedia.Entity.User;
 import com.celivra.socialmedia.Entity.UserProfile;
 import com.celivra.socialmedia.Mapper.FriendMapper;
 import com.celivra.socialmedia.Mapper.UserMapper;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 

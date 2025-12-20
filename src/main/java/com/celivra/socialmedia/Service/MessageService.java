@@ -5,6 +5,7 @@ import com.celivra.socialmedia.Entity.UserProfile;
 import com.celivra.socialmedia.Mapper.MessageMapper;
 import com.celivra.socialmedia.Mapper.NotificationMapper;
 import com.celivra.socialmedia.Mapper.UserProfileMapper;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 

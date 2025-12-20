@@ -1,6 +1,7 @@
 package com.celivra.socialmedia.Entity;
 
 import lombok.Data;
+
 import java.util.Date;
 
 @Data
