@@ -14,6 +14,10 @@ public class UserService {
     @Autowired
     UserProfileMapper userProfileMapper;
 
+    public User findUserById(int id){
+        return userMapper.findById(id);
+    }
+
     //1=success, 2=same username, 3=same email, 4=same phone, 0=server error
     public int register(User user){
         User temp = userMapper.findByUsername(user.getUsername());

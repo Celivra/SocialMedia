@@ -54,6 +54,9 @@ public class PostService {
 
         return postId;
     }
+    public Post findById(int postId) {
+        return postMapper.findById(postId);
+    }
 
     // 删帖（只能删自己的）
     public boolean deletePost(int postId, int userId) {
