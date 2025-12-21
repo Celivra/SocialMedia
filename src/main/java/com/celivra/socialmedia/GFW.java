@@ -41,19 +41,16 @@ public class GFW implements Filter {
             resp.setHeader("Access-Control-Allow-Credentials", "true");
         }
 
-        // 1. 白名单直接放行
         if (WHITE_LIST.contains(path)) {
             chain.doFilter(request, response);
             return;
         }
 
-        // 2. 放行 OPTIONS 请求
-        if ("OPTIONS".equalsIgnoreCase(req.getMethod())) {
-            resp.setStatus(HttpServletResponse.SC_OK);
-            return;
-        }
+//        if ("OPTIONS".equalsIgnoreCase(req.getMethod())) {
+//            resp.setStatus(HttpServletResponse.SC_OK);
+//            return;
+//        }
 
-        // 3. 检查 session
         HttpSession session = req.getSession(false);
         if (session == null || session.getAttribute("user") == null) {
             resp.setContentType("application/json;charset=utf-8");

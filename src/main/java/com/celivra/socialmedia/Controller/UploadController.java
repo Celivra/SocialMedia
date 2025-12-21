@@ -25,7 +25,10 @@ public class UploadController {
     public Result<?> upload(@RequestParam("file") MultipartFile file) throws Exception {
 
         String original = file.getOriginalFilename();
-        String ext = original.substring(original.lastIndexOf("."));
+        String ext = "";
+        if (original != null && original.contains(".")) {
+            ext = original.substring(original.lastIndexOf("."));
+        }
         String filename = System.currentTimeMillis() + ext;
 
         File dest = new File(fileProperties.getUploadDir()+ "/media/" + filename);
