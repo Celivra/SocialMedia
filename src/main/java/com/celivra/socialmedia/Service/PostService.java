@@ -77,7 +77,7 @@ public class PostService {
         if (post == null || post.getUserId() != userId) return false;
 
         mediaMapper.deleteByPostId(postId);
-        commentMapper.delete(postId,userId);
+        commentMapper.deleteByPostId(postId);
         return postMapper.deletePost(postId, userId);
     }
 

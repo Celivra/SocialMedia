@@ -12,12 +12,22 @@ import java.util.List;
 @Mapper
 public interface CommentMapper {
 
-    @Insert("INSERT INTO comments(post_id, user_id, sender, content) VALUES(#{postId}, #{userId},#{sender}, #{content})")
+    @Insert("""
+        INSERT INTO comments(post_id, user_id, parent_id, sender, content)
+        VALUES(#{postId}, #{userId}, #{parentId}, #{sender}, #{content})
+        """)
     boolean add(Comment comment);
 
-    @Delete("DELETE FROM comments WHERE post_id = #{postId} AND user_id = #{userId}")
-    boolean delete(int postId, int userId);
+    @Delete("DELETE FROM comments WHERE id = #{id}")
+    boolean deleteById(int id);
 
-    @Select("SELECT * FROM comments WHERE post_id = #{postId} ORDER BY create_time ASC")
+    @Delete("DELETE FROM comments WHERE post_id = #{postId}")
+    boolean deleteByPostId(int postId);
+
+    @Select("""
+        SELECT * FROM comments 
+        WHERE post_id = #{postId}
+        ORDER BY create_time ASC
+        """)
     List<Comment> findByPostId(Integer postId);
 }
