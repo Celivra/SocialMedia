@@ -2,6 +2,7 @@ package com.celivra.socialmedia.Controller;
 
 import com.celivra.socialmedia.Common.Result;
 import com.celivra.socialmedia.Dto.CreatePostDto;
+import com.celivra.socialmedia.Entity.Post;
 import com.celivra.socialmedia.Entity.User;
 import com.celivra.socialmedia.Service.PostService;
 
@@ -24,6 +25,14 @@ public class PostController {
         int postId = postService.createPost(user.getId(), dto);
 
         return postId == 0 ? Result.fail("发帖失败") : Result.success(postId);
+    }
+    @PutMapping("/update")
+    public Result<?> update(@RequestBody Post post, HttpSession session) {
+
+        User user = (User) session.getAttribute("user");
+        boolean ok = postService.updatePost(post, user.getId());
+
+        return ok ? Result.success("修改成功") : Result.fail("修改失败或无权限");
     }
 
     // 删除帖子

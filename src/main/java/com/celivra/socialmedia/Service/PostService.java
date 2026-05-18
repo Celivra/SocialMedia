@@ -26,8 +26,6 @@ public class PostService {
     UserProfileMapper userProfileMapper;
     @Autowired
     private CommentMapper commentMapper;
-    @Autowired
-    private LikeMapper likeMapper;
 
     // 发帖
     public int createPost(int userId, CreatePostDto dto) {
@@ -59,6 +57,20 @@ public class PostService {
         return postMapper.findById(postId);
     }
 
+    public boolean updatePost(Post post, int userId) {
+
+        Post oldPost = postMapper.findById(post.getId());
+        // 帖子不存在
+        if (oldPost == null) {
+            return false;
+        }
+        // 不是本人
+        if (oldPost.getUserId() != userId) {
+            return false;
+        }
+        return postMapper.updatePost(post) > 0;
+    }
+
     // 删帖（只能删自己的）
     public boolean deletePost(int postId, int userId) {
         Post post = postMapper.findById(postId);
@@ -66,7 +78,6 @@ public class PostService {
 
         mediaMapper.deleteByPostId(postId);
         commentMapper.delete(postId,userId);
-        likeMapper.unlike(postId,userId);
         return postMapper.deletePost(postId, userId);
     }
 

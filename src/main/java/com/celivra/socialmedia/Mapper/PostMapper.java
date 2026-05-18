@@ -12,6 +12,15 @@ public interface PostMapper {
     @Options(useGeneratedKeys = true, keyProperty = "id", keyColumn = "id")
     boolean createPost(Post post);
 
+    @Update("""
+        update post
+        set title = #{title},
+            ptype = #{ptype},
+            content = #{content}
+        where id = #{id}
+        """)
+    int updatePost(Post post);
+
     @Delete("DELETE FROM post WHERE id = #{postId} AND user_id = #{userId}")
     boolean deletePost(int postId, int userId);
 
